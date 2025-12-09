@@ -1,0 +1,22 @@
+#!/bin/bash
+#new-day DayX
+
+input='input.txt'
+test='test.txt'
+script='script.py'
+
+mkdir $1
+cd $1
+
+echo "Input data" > $input
+echo "Test data" > $test
+cat > $script << EOL
+import sys
+def main(path):
+    with open(path, 'r') as f:
+        lines = f.readlines()
+
+if __name__ == "__main__":
+    main(sys.argv[1])
+EOL
+

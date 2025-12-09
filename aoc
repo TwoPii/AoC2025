@@ -1,0 +1,10 @@
+#!/bin/bash
+
+cd $1
+input='input.txt'
+
+if [ "$2" = "-t" ]; then
+    input='test.txt'
+fi
+
+python3 ./script.py $input
